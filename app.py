@@ -30,8 +30,6 @@ def get_embedding(text):
         content=text
     )
     return result['embedding']
-    )
-    return result['embedding']
 
 st.header("1. PDF Upload Karein")
 uploaded_files = st.file_uploader("PDF select karein", type="pdf", accept_multiple_files=True)
