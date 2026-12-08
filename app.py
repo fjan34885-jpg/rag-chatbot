@@ -26,8 +26,10 @@ except:
 
 def get_embedding(text):
     result = genai.embed_content(
-        model="models/embedding-001",
+        model="models/text-embedding-004",
         content=text
+    )
+    return result['embedding']
     )
     return result['embedding']
 
