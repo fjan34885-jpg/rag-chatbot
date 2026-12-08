@@ -1,4 +1,4 @@
 streamlit
-google-generativeai
+google-genai
 qdrant-client
 PyMuPDF
