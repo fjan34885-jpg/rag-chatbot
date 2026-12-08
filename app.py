@@ -1,5 +1,6 @@
 import streamlit as st
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, VectorParams, Distance
 import fitz
@@ -10,7 +11,7 @@ st.title("RAG Chatbot - Qdrant + Gemini + Memory")
 
 GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 QDRANT_URL = st.secrets["QDRANT_URL"]
-QDRANT_API_KEY = st.secrets["QDRANT_API_KEY"]
+gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
 genai.configure(api_key=GEMINI_API_KEY)
 client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
@@ -25,11 +26,12 @@ except:
     )
 
 def get_embedding(text):
-    result = genai.embed_content(
-        model="models/text-embedding-004",
-        content=text
+    result = gemini_client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=text,
+        config=types.EmbedContentConfig(output_dimensionality=768)
     )
-    return result['embedding']
+    return result.embeddings[0].values
 
 st.header("1. PDF Upload Karein")
 uploaded_files = st.file_uploader("PDF select karein", type="pdf", accept_multiple_files=True)
