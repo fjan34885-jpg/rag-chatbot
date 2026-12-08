@@ -80,7 +80,7 @@ if question:
 ).points
     context = "\n\n".join([r.payload["text"] for r in results])
     history = "\n".join([f"{m['role']}: {m['content']}" for m in st.session_state.messages[-5:]])
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    
     prompt = f"""Tum ek helpful assistant ho. Sirf neeche diye gaye Context aur Chat History se jawab do.
 
 Chat History:
@@ -91,7 +91,10 @@ Context (PDFs se):
 
 Naya Sawal: {question}
 """
-    response = model.generate_content(prompt)
+    response = gemini_client.models.generate_content(
+    model="gemini-2.0-flash",
+    contents=prompt
+)
     with st.chat_message("assistant"):
         st.write(response.text)
         st.caption("Source: " + ", ".join(set([r.payload.get("source","") for r in results])))
