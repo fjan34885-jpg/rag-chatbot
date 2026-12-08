@@ -13,7 +13,12 @@ GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 QDRANT_URL = st.secrets["QDRANT_URL"]
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
-genai.configure(api_key=GEMINI_API_KEY)
+GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+QDRANT_URL = st.secrets["QDRANT_URL"]
+QDRANT_API_KEY = st.secrets["QDRANT_API_KEY"]
+
+gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 COLLECTION = "documents"
 
