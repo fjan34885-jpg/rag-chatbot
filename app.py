@@ -72,7 +72,12 @@ if question:
         st.write(question)
 
     q_vector = get_embedding(question)
-    results = client.search(collection_name=COLLECTION, query_vector=q_vector, limit=3)
+    results = client.query_points(
+    collection_name=COLLECTION,
+    query=q_vector,
+    limit=3,
+    with_payload=True
+).points
     context = "\n\n".join([r.payload["text"] for r in results])
     history = "\n".join([f"{m['role']}: {m['content']}" for m in st.session_state.messages[-5:]])
     model = genai.GenerativeModel("gemini-1.5-flash")
